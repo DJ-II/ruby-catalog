@@ -472,7 +472,7 @@ en:
   salesforce:
     action: Contact Sales
     title: Business Inquiry
-    description: Interested in using Catalog for your organization? Tell us about your needs. This is a demonstration of CRM integration; a commercial response is not guaranteed.
+    description: Interested in using Catalog for your organization? Tell us about your needs.
     account_name: Company / organization
     account_hint: Enter a company, organization or personal account name.
     first_name: First name
