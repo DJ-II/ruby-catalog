@@ -4,7 +4,12 @@
     <h1 class="fw-bold mb-1"><%= @user.username %></h1>
     <% if current_user == @user || current_user&.admin? %><span class="text-body-secondary"><%= @user.email %></span><% end %>
   </div>
-  <% if @can_manage_profile %><%= link_to t('inventories.new'), new_inventory_path, class: 'btn btn-primary' %><% end %>
+  <% if @can_manage_profile %>
+    <div class="d-flex gap-2 flex-wrap">
+      <%= link_to t('salesforce.action'), new_user_salesforce_contact_path(@user), class: 'btn btn-outline-primary' %>
+      <%= link_to t('inventories.new'), new_inventory_path, class: 'btn btn-primary' %>
+    </div>
+  <% end %>
 </div>
 <section class="table-panel mb-4">
   <h2 class="h5 fw-bold mb-3"><%= t('users.owned') %></h2>

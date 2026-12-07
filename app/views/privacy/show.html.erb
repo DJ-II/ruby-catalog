@@ -1,6 +1,6 @@
 <article class="form-panel mx-auto" style="max-width:850px">
   <h1 class="h2 mb-4"><%= t('account_settings.privacy') %></h1>
-  <% %w[purpose data visibility providers cookies deletion contact].each do |section| %>
+  <% %w[purpose data visibility providers salesforce cookies deletion contact].each do |section| %>
     <section class="mb-4">
       <h2 class="h5"><%= t("privacy_policy.#{section}.title") %></h2>
       <p><%= t("privacy_policy.#{section}.body") %></p>

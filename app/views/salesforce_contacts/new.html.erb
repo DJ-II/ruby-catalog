@@ -1,0 +1,58 @@
+<section class="form-panel mx-auto" style="max-width:720px">
+  <div class="eyebrow text-primary mb-2"><%= link_to @user.username, user_path(@user), class: 'text-decoration-none' %></div>
+  <h1 class="h2 fw-bold mb-3"><%= t('salesforce.title') %></h1>
+  <p class="text-body-secondary"><%= t('salesforce.description') %></p>
+  <% unless salesforce_configured? %>
+    <div class="alert alert-warning" role="alert"><%= t('salesforce.unavailable') %></div>
+  <% end %>
+  <%= render 'shared/errors', record: @form %>
+  <%= form_with model: @form, url: user_salesforce_contact_path(@user) do |f| %>
+    <div class="mb-3">
+      <%= f.label :account_name, t('salesforce.account_name'), class: 'form-label' %>
+      <%= f.text_field :account_name, required: true, maxlength: 255, class: 'form-control', autocomplete: 'organization' %>
+      <div class="form-text"><%= t('salesforce.account_hint') %></div>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <%= f.label :first_name, t('salesforce.first_name'), class: 'form-label' %>
+        <%= f.text_field :first_name, maxlength: 40, class: 'form-control', autocomplete: 'given-name' %>
+      </div>
+      <div class="col-md-6">
+        <%= f.label :last_name, t('salesforce.last_name'), class: 'form-label' %>
+        <%= f.text_field :last_name, required: true, maxlength: 80, class: 'form-control', autocomplete: 'family-name' %>
+      </div>
+    </div>
+    <div class="mb-3">
+      <%= f.label :email, t('salesforce.email'), class: 'form-label' %>
+      <%= f.email_field :email, required: true, maxlength: 80, class: 'form-control', autocomplete: 'email' %>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <%= f.label :phone, t('salesforce.phone'), class: 'form-label' %>
+        <%= f.telephone_field :phone, maxlength: 40, class: 'form-control', autocomplete: 'tel' %>
+      </div>
+      <div class="col-md-6">
+        <%= f.label :job_title, t('salesforce.job_title'), class: 'form-label' %>
+        <%= f.text_field :job_title, maxlength: 40, class: 'form-control', autocomplete: 'organization-title' %>
+      </div>
+    </div>
+    <div class="mb-3">
+      <%= f.label :topic, t('salesforce.topic'), class: 'form-label' %>
+      <%= f.select :topic, SalesforceContactForm::TOPICS.keys.map { |topic| [t("salesforce.topics.#{topic}"), topic] }, { include_blank: t('salesforce.topic_prompt') }, { required: true, class: 'form-select' } %>
+    </div>
+    <div class="mb-3">
+      <%= f.label :message, t('salesforce.message'), class: 'form-label' %>
+      <%= f.text_area :message, rows: 4, maxlength: 2000, class: 'form-control', placeholder: t('salesforce.message_placeholder') %>
+      <div class="form-text"><%= t('salesforce.message_hint') %></div>
+    </div>
+    <p class="small text-body-secondary"><%= t('salesforce.data_notice') %> <%= link_to t('account_settings.privacy'), privacy_path %></p>
+    <div class="form-check mb-3">
+      <%= f.check_box :confirmation, { class: 'form-check-input', required: true }, '1', '0' %>
+      <%= f.label :confirmation, t('salesforce.confirmation'), class: 'form-check-label' %>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <%= f.submit t('salesforce.submit'), class: 'btn btn-primary', disabled: !salesforce_configured?, data: { turbo_submits_with: t('salesforce.sending') } %>
+      <%= link_to t('salesforce.back'), user_path(@user), class: 'btn btn-outline-secondary' %>
+    </div>
+  <% end %>
+</section>

@@ -51,6 +51,9 @@ pl:
         Google i GitHub zapewniają opcjonalne logowanie zgodnie z własnymi politykami
         prywatności. Usługi te mogą przetwarzać dane techniczne i konta potrzebne
         do ich działania.
+    salesforce:
+      title: Salesforce CRM
+      body: Po świadomym wysłaniu formularza z profilu dane kontaktu i konta, temat zapytania i wiadomość trafiają do skonfigurowanej organizacji Salesforce w celu utworzenia rekordów CRM. Rekordy pozostają w Salesforce niezależnie od konta Catalog. W sprawie ich usunięcia skontaktuj się z administratorem. Integracja tymczasowo zlicza żądania przy użyciu skrótu identyfikatora wykonującego operację użytkownika, aby ograniczyć nadużycia.
     cookies:
       title: Pliki cookie
       body: Catalog wykorzystuje pliki cookie do obsługi sesji, bezpieczeństwa oraz
@@ -510,3 +513,47 @@ pl:
       unblocked: Użytkownik został odblokowany.
       promoted: Nadano uprawnienia administratora.
       demoted: Odebrano uprawnienia administratora.
+  salesforce:
+    action: Kontakt z działem sprzedaży
+    title: Zapytanie biznesowe
+    description: Chcesz korzystać z Catalog w swojej organizacji? Opisz swoje potrzeby. To demonstracja integracji CRM; odpowiedź handlowa nie jest gwarantowana.
+    account_name: Firma / organizacja
+    account_hint: Wpisz nazwę firmy, organizacji lub konta indywidualnego.
+    first_name: Imię
+    last_name: Nazwisko
+    email: E-mail kontaktowy
+    phone: Telefon (opcjonalnie)
+    job_title: Stanowisko (opcjonalnie)
+    topic: Interesuje mnie
+    topic_prompt: Wybierz temat
+    topics:
+      business_solutions: Rozwiązania dla firm
+      custom_integration: Indywidualna integracja
+      training_support: Szkolenia i wsparcie
+      other: Inne
+    message: Dodatkowe informacje (opcjonalnie)
+    message_placeholder: Opisz potrzeby swojej organizacji.
+    message_hint: Maksymalnie 2000 znaków. Nie wpisuj haseł ani danych wrażliwych.
+    confirmation: Potwierdzam, że mam uprawnienie do przesłania tych danych do Salesforce i proszę o kontakt w sprawie tego zapytania.
+    data_notice: Dane kontaktowe, temat i wiadomość trafią do skonfigurowanej organizacji Salesforce. Do demonstracji używaj danych testowych. Każde zgłoszenie tworzy nową parę rekordów CRM, które nie są automatycznie usuwane po usunięciu konta Catalog. Nie jest to zapis na newsletter.
+    submit: Wyślij zapytanie
+    sending: Wysyłanie…
+    back: Wróć do profilu
+    success: Twoje zapytanie biznesowe zostało pomyślnie przesłane.
+    unavailable: Usługa zapytań jest obecnie niedostępna. Skontaktuj się z administratorem.
+    duplicate_contact: Kontakt o pasujących danych już istnieje w naszym systemie CRM. Nie utworzono duplikatu.
+    rejected: Nie udało się zapisać zapytania. Sprawdź dane lub skontaktuj się z administratorem.
+    unknown_outcome: Nie udało się potwierdzić, czy zapytanie zostało odebrane. Przed ponowieniem skontaktuj się z administratorem, aby uniknąć duplikatów.
+    rate_limited: Zbyt wiele zapytań. Spróbuj ponownie później.
+  activemodel:
+    attributes:
+      salesforce_contact_form:
+        account_name: Nazwa konta
+        first_name: Imię
+        last_name: Nazwisko
+        email: E-mail kontaktowy
+        phone: Telefon
+        job_title: Stanowisko
+        topic: Temat
+        message: Dodatkowe informacje
+        confirmation: Potwierdzenie

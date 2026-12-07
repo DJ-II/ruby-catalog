@@ -91,3 +91,17 @@ The dependency scan requires internet access and the deployed project's actual G
 ## Continuous integration
 
 GitHub Actions runs on pushes to `main` and pull requests. It checks Ruby and JavaScript syntax, runs Brakeman and Bundler Audit, and executes the Rails test suite against a dedicated PostgreSQL 18 database created for the job. No production credentials are required. The JavaScript syntax check does not audit third-party CDN dependencies.
+
+## Salesforce CRM integration
+
+The profile action **Contact Sales** is available only to the profile owner and administrators. An explicit submission creates a business Account and a linked Contact in the configured Developer Edition org using OAuth 2.0 Client Credentials and REST Composite API (`allOrNone: true`). No Salesforce login is required for Catalog users. The Business Inquiry form accepts a topic and an optional message (up to 2000 characters), stored together in the standard Contact Description field. This is an educational demonstration, not a promise of commercial support. Each successful submission creates a new pair; check Salesforce before retrying an unconfirmed request. Contact details are not stored separately in Catalog, and Salesforce records are not automatically deleted with Catalog accounts. Use synthetic data for demonstrations.
+
+Configure a local External Client App in Salesforce with the `api` scope, enable Client Credentials Flow and select a Run As integration user with API access and create permissions for Account and Contact (including their submitted fields). Set these environment variables on the Rails server, not in source control:
+
+| Variable | Value |
+| --- | --- |
+| `SALESFORCE_MY_DOMAIN` | HTTPS My Domain origin ending in `.my.salesforce.com` |
+| `SALESFORCE_CLIENT_ID` | External Client App consumer key |
+| `SALESFORCE_CLIENT_SECRET` | External Client App consumer secret |
+
+See the [Developer Edition signup](https://developer.salesforce.com/signup), [Client Credentials flow](https://help.salesforce.com/s/articleView?id=configure_client_credentials_flow_for_external_client_apps.htm&language=en_US&type=5) and [REST Composite documentation](https://developer.salesforce.com/docs/platform/api-rest/guide/requests-composite.html). The API version is `v65.0`. No additional gem or database migration is required. The integration reuses the PostgreSQL rate limiter (three valid submissions per ten minutes per acting user).

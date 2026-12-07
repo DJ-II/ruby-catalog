@@ -52,6 +52,9 @@ en:
         uploaded images. Google and GitHub provide optional sign-in under their own
         privacy policies. These services may process technical and account information
         needed to deliver their services.
+    salesforce:
+      title: Salesforce CRM
+      body: If explicitly submitted from a profile, contact and account details, inquiry topic and message are sent to the configured Salesforce organization for CRM record creation. These records remain in Salesforce independently of the Catalog account. Contact the administrator to request their removal. The integration temporarily counts submissions using a keyed hash of the acting user identifier to limit abuse.
     cookies:
       title: Cookies
       body: Catalog uses cookies for sessions, security, language and theme preferences.
@@ -466,3 +469,47 @@ en:
       unblocked: User has been unblocked.
       promoted: Administrator access has been granted.
       demoted: Administrator access has been removed.
+  salesforce:
+    action: Contact Sales
+    title: Business Inquiry
+    description: Interested in using Catalog for your organization? Tell us about your needs. This is a demonstration of CRM integration; a commercial response is not guaranteed.
+    account_name: Company / organization
+    account_hint: Enter a company, organization or personal account name.
+    first_name: First name
+    last_name: Last name
+    email: Contact email
+    phone: Phone (optional)
+    job_title: Job title (optional)
+    topic: I'm interested in
+    topic_prompt: Select a topic
+    topics:
+      business_solutions: Business solutions
+      custom_integration: Custom integration
+      training_support: Training and support
+      other: Other
+    message: Additional information (optional)
+    message_placeholder: Tell us about your organization's needs.
+    message_hint: Maximum 2000 characters. Do not include passwords or sensitive information.
+    confirmation: I confirm that I am authorized to submit these details to Salesforce and request contact regarding this inquiry.
+    data_notice: Your contact details, topic and message are sent to the configured Salesforce organization. Use test data for demonstrations. Each submission creates a new pair of CRM records that are not automatically deleted when a Catalog account is removed. This is not a marketing subscription.
+    submit: Submit inquiry
+    sending: Sending…
+    back: Back to profile
+    success: Your business inquiry has been submitted successfully.
+    unavailable: The inquiry service is currently unavailable. Contact the administrator.
+    duplicate_contact: A matching contact already exists in our CRM. A duplicate record has not been created.
+    rejected: Your inquiry could not be saved. Check the details or contact the administrator.
+    unknown_outcome: We could not confirm whether your inquiry was received. Contact the administrator before trying again to avoid duplicate records.
+    rate_limited: Too many inquiries. Please try again later.
+  activemodel:
+    attributes:
+      salesforce_contact_form:
+        account_name: Account name
+        first_name: First name
+        last_name: Last name
+        email: Contact email
+        phone: Phone
+        job_title: Job title
+        topic: Topic
+        message: Additional information
+        confirmation: Confirmation

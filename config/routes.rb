@@ -22,7 +22,9 @@ Rails.application.routes.draw do
   delete 'account/connections/:provider', to: 'account/connections#destroy', as: :account_connection
 
   delete 'users/:user_id/inventories/bulk_destroy', to: 'user_inventories#bulk_destroy', as: :bulk_destroy_user_inventories
-  resources :users, only: :show
+  resources :users, only: :show do
+    resource :salesforce_contact, only: [:new, :create]
+  end
   resources :inventories do
     get :statistics, on: :member
     get :export, on: :member, to: 'inventory_exports#show'
